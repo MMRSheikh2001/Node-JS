@@ -3,7 +3,9 @@
 
 //dependency
 const http = require("http");
-const url = require('url');
+
+
+const {handleReqRes}=require("./helpers/handleReqRes");
 
 
 const app = {}
@@ -20,32 +22,6 @@ app.createServer = () => {
     });
 }
 
-app.handleReqRes = (req, res) => {
-
-    //req andle
-
-    const parseUrl = url.parse(req.url, true);
-    //   console.log(parseUrl);
-
-    const path = parseUrl.pathname;
-    // console.log(path);
-
-    const trimmedPath = path.replace(/^\/+|\/+$/g, '');
-
-   console.log(trimmedPath);
-
-
-   const method=req.method.toLowerCase();
-   console.log(method);
-
-   const queryStringObject=parseUrl.query;
-   console.log(queryStringObject);
-
-   const headerObject=req.headers;
-   console.log(headerObject);
-    //res handling
-    res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
-    res.end("Hello, World");
-}
+app.handleReqRes = handleReqRes;
 
 app.createServer();
